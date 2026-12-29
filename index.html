@@ -72,46 +72,46 @@
       </a>
     </header>
 
-    <!-- 2. BARRA DISCRETA DE AVISO (Mensaje del robot o error de lectura) -->
+    <!-- 2. BARRA DISCRETA DE AVISO (Mensaje del estado o error de lectura) -->
     <section id="message-bar" class="hidden rounded-2xl px-4 py-3 flex items-start gap-2.5 text-sm border">
       <span id="message-dot" class="w-2 h-2 rounded-full mt-1.5 shrink-0"></span>
       <p id="message-text" class="leading-snug"></p>
     </section>
 
-    <!-- 3. RESUMEN SUPERIOR (3 TARJETAS) -->
+    <!-- 3. RESUMEN SUPERIOR PARA EL DÍA SELECCIONADO (3 TARJETAS) -->
     <section class="grid grid-cols-3 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand shadow-xs text-center sm:text-left">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand shadow-sm text-center sm:text-left">
         <p class="text-xs sm:text-sm font-medium text-stone-500">Horarios libres</p>
         <p id="kpi-free" class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">0</p>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand shadow-xs text-center sm:text-left">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand shadow-sm text-center sm:text-left">
         <p class="text-xs sm:text-sm font-medium text-stone-500">Posibles citas</p>
         <p id="kpi-booked" class="text-2xl sm:text-3xl font-bold text-rose-500 mt-1">0</p>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand shadow-xs text-center sm:text-left">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand shadow-sm text-center sm:text-left">
         <p class="text-xs sm:text-sm font-medium text-stone-500">Última revisión</p>
         <p id="kpi-last-check" class="text-lg sm:text-2xl font-bold text-stone-800 mt-1.5 sm:mt-1">Pendiente</p>
       </div>
     </section>
 
     <!-- 4. CONTROLES SIMPLES -->
-    <section class="bg-white rounded-2xl p-4 border border-sand shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section class="bg-white rounded-2xl p-4 border border-sand shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <button
         id="btn-refresh"
         type="button"
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-[0.98] disabled:opacity-60 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-[0.98] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
       >
         <svg id="refresh-icon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
-        <span id="refresh-label">Refrescar ahora</span>
+        <span id="refresh-label">Refrescar</span>
       </button>
 
-      <!-- Interruptor Sonido de aviso -->
+      <!-- Interruptor Sonido -->
       <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100">
-        <span class="text-sm font-medium text-stone-600">Sonido de aviso</span>
+        <span class="text-sm font-medium text-stone-600">Sonido</span>
         <button
           id="sound-switch"
           type="button"
@@ -124,14 +124,79 @@
       </div>
     </section>
 
-    <!-- 5. HORARIOS DE HOY -->
-    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-sand shadow-xs">
+    <!-- 5. CALENDARIO MENSUAL INTERACTIVO -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-sand shadow-sm">
+      <!-- Controles de navegación del mes -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 id="calendar-month-title" class="text-lg sm:text-xl font-bold text-stone-900 capitalize">
+          Calendario
+        </h2>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-prev-month"
+            type="button"
+            aria-label="Mes anterior"
+            class="p-2 rounded-xl border border-sand bg-cream hover:bg-stone-100 text-stone-700 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            id="btn-today"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-sand bg-cream hover:bg-stone-100 text-stone-700 text-xs font-semibold transition cursor-pointer"
+          >
+            Hoy
+          </button>
+          <button
+            id="btn-next-month"
+            type="button"
+            aria-label="Mes siguiente"
+            class="p-2 rounded-xl border border-sand bg-cream hover:bg-stone-100 text-stone-700 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Días de la semana -->
+      <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-stone-400 mb-2">
+        <div class="py-1">Dom</div>
+        <div class="py-1">Lun</div>
+        <div class="py-1">Mar</div>
+        <div class="py-1">Mié</div>
+        <div class="py-1">Jue</div>
+        <div class="py-1">Vie</div>
+        <div class="py-1">Sáb</div>
+      </div>
+
+      <!-- Cuadrícula de días del mes -->
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5">
+        <!-- Días generados dinámicamente -->
+      </div>
+
+      <!-- Leyenda discreta del calendario -->
+      <div class="flex items-center justify-center sm:justify-start gap-4 text-xs font-medium text-stone-500 mt-4 pt-3 border-t border-stone-100 flex-wrap">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Horarios libres
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span> Posible cita
+        </span>
+      </div>
+    </section>
+
+    <!-- 6. DETALLE DE HORARIOS DEL DÍA SELECCIONADO -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-sand shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
-          <h2 class="text-lg font-bold text-stone-900">Horarios de hoy</h2>
-          <p id="date-label" class="text-xs font-medium text-stone-400 mt-0.5 hidden"></p>
+          <h2 class="text-lg font-bold text-stone-900">Horarios del día</h2>
+          <p id="selected-date-label" class="text-sm font-medium text-stone-500 mt-0.5 capitalize"></p>
         </div>
-        <!-- Leyenda visual -->
+        <!-- Leyenda de bloques -->
         <div class="flex items-center gap-4 text-xs font-medium text-stone-500 flex-wrap">
           <span class="inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Libre
@@ -143,12 +208,12 @@
       </div>
 
       <div id="slots-container">
-        <!-- Bloques de horario reales o estado vacío -->
+        <!-- Bloques de horario reales o mensaje amigable -->
       </div>
     </section>
 
-    <!-- 6. AVISOS RECIENTES -->
-    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-sand shadow-xs">
+    <!-- 7. AVISOS RECIENTES -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-sand shadow-sm">
       <h2 class="text-lg font-bold text-stone-900 mb-4">Avisos recientes</h2>
       <div id="alerts-list" class="space-y-2.5">
         <!-- Lista de avisos reales -->
@@ -168,64 +233,79 @@
 
       const SOUND_STORAGE_KEY = 'agenda_joancy_sound_enabled';
 
-      // Cargar preferencia de sonido
-      function loadSoundPreference() {
-        try {
-          const saved = localStorage.getItem(SOUND_STORAGE_KEY);
-          return saved === null ? true : saved === 'true';
-        } catch (_) {
-          return true;
-        }
-      }
-
-      function saveSoundPreference(enabled) {
-        try {
-          localStorage.setItem(SOUND_STORAGE_KEY, String(enabled));
-        } catch (_) {}
-      }
-
-      // Estado de la aplicación (sin datos falsos)
-      const state = {
-        loading: true,
-        fetchError: false,
-        soundEnabled: loadSoundPreference(),
-        date: '',
-        updatedAt: null,
-        status: 'ok',
-        message: '',
-        availableSlots: [],
-        bookedSlots: [],
-        alerts: [],
-        // Para detectar alertas nuevas entre actualizaciones
-        knownAlertKeys: new Set(),
-        hasLoadedOnce: false,
-      };
-
-      // Referencias al DOM
-      const el = {
-        statusBadge: document.getElementById('status-badge'),
-        statusDot: document.getElementById('status-dot'),
-        statusText: document.getElementById('status-text'),
-        messageBar: document.getElementById('message-bar'),
-        messageDot: document.getElementById('message-dot'),
-        messageText: document.getElementById('message-text'),
-        kpiFree: document.getElementById('kpi-free'),
-        kpiBooked: document.getElementById('kpi-booked'),
-        kpiLastCheck: document.getElementById('kpi-last-check'),
-        btnRefresh: document.getElementById('btn-refresh'),
-        refreshIcon: document.getElementById('refresh-icon'),
-        refreshLabel: document.getElementById('refresh-label'),
-        soundSwitch: document.getElementById('sound-switch'),
-        soundKnob: document.getElementById('sound-knob'),
-        dateLabel: document.getElementById('date-label'),
-        slotsContainer: document.getElementById('slots-container'),
-        alertsList: document.getElementById('alerts-list'),
-        toastContainer: document.getElementById('toast-container'),
-      };
-
       // =========================================================================
       // UTILIDADES DE FECHA Y HORA
       // =========================================================================
+      function toDateKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateKey(dateKey) {
+        if (!dateKey || typeof dateKey !== 'string') return null;
+        const parts = dateKey.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function getTodayKey() {
+        return toDateKey(new Date());
+      }
+
+      function formatReadableDate(dateKey) {
+        const localDate = parseDateKey(dateKey);
+        if (!localDate) return '';
+        const formatted = localDate.toLocaleDateString('es-PR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      }
+
+      function formatMonthYear(year, monthIndex) {
+        const d = new Date(year, monthIndex, 1);
+        const formatted = d.toLocaleDateString('es-PR', {
+          month: 'long',
+          year: 'numeric',
+        });
+        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      }
+
+      function formatUpdatedAt(isoString) {
+        if (!isoString) return 'Pendiente';
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return 'Pendiente';
+        return d.toLocaleTimeString('es-PR', {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        });
+      }
+
+      function formatAlertDateTime(item) {
+        if (item.timestamp) {
+          const d = new Date(item.timestamp);
+          if (!isNaN(d.getTime())) {
+            const datePart = d.toLocaleDateString('es-PR', {
+              day: 'numeric',
+              month: 'short',
+            });
+            const timePart = d.toLocaleTimeString('es-PR', {
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true,
+            });
+            return `${datePart} · ${timePart}`;
+          }
+        }
+        if (item.date && item.time) return `${item.date} · ${item.time}`;
+        return item.time || item.date || '';
+      }
+
       function parseTimeToMinutes(rawStr) {
         if (!rawStr) return null;
         const str = String(rawStr).trim().toUpperCase();
@@ -257,34 +337,77 @@
         });
       }
 
-      function formatUpdatedAt(isoString) {
-        if (!isoString) return 'Pendiente';
-        const d = new Date(isoString);
-        if (isNaN(d.getTime())) return 'Pendiente';
-        return d.toLocaleTimeString('es-PR', {
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true,
-        });
-      }
-
-      function formatReadableDate(dateStr) {
-        if (!dateStr || typeof dateStr !== 'string') return '';
-        const parts = dateStr.split('-').map(Number);
-        if (parts.length !== 3 || parts.some(isNaN)) return '';
-        const localDate = new Date(parts[0], parts[1] - 1, parts[2]);
-        if (isNaN(localDate.getTime())) return '';
-        const formatted = localDate.toLocaleDateString('es-PR', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-        });
-        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
-      }
-
       function getAlertKey(alert) {
-        return `${alert.timestamp || ''}|${alert.type || ''}|${alert.slot || ''}|${alert.text || ''}`;
+        return `${alert.timestamp || ''}|${alert.date || ''}|${alert.type || ''}|${alert.slot || ''}|${alert.text || ''}`;
       }
+
+      // =========================================================================
+      // PREFERENCIA DE SONIDO
+      // =========================================================================
+      function loadSoundPreference() {
+        try {
+          const saved = localStorage.getItem(SOUND_STORAGE_KEY);
+          return saved === null ? true : saved === 'true';
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function saveSoundPreference(enabled) {
+        try {
+          localStorage.setItem(SOUND_STORAGE_KEY, String(enabled));
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // ESTADO DE LA APLICACIÓN (SIN DATOS FALSOS)
+      // =========================================================================
+      const now = new Date();
+      const state = {
+        loading: true,
+        fetchError: false,
+        soundEnabled: loadSoundPreference(),
+        updatedAt: null,
+        status: 'ok',
+        message: '',
+        // Mapa multi-día: { "YYYY-MM-DD": { availableSlots: [], bookedSlots: [] } }
+        days: {},
+        alerts: [],
+        // Navegación del calendario
+        viewYear: now.getFullYear(),
+        viewMonth: now.getMonth(),
+        selectedDate: getTodayKey(),
+        // Control de alertas nuevas
+        knownAlertKeys: new Set(),
+        hasLoadedOnce: false,
+      };
+
+      // Referencias al DOM
+      const el = {
+        statusBadge: document.getElementById('status-badge'),
+        statusDot: document.getElementById('status-dot'),
+        statusText: document.getElementById('status-text'),
+        messageBar: document.getElementById('message-bar'),
+        messageDot: document.getElementById('message-dot'),
+        messageText: document.getElementById('message-text'),
+        kpiFree: document.getElementById('kpi-free'),
+        kpiBooked: document.getElementById('kpi-booked'),
+        kpiLastCheck: document.getElementById('kpi-last-check'),
+        btnRefresh: document.getElementById('btn-refresh'),
+        refreshIcon: document.getElementById('refresh-icon'),
+        refreshLabel: document.getElementById('refresh-label'),
+        soundSwitch: document.getElementById('sound-switch'),
+        soundKnob: document.getElementById('sound-knob'),
+        calendarMonthTitle: document.getElementById('calendar-month-title'),
+        btnPrevMonth: document.getElementById('btn-prev-month'),
+        btnToday: document.getElementById('btn-today'),
+        btnNextMonth: document.getElementById('btn-next-month'),
+        calendarGrid: document.getElementById('calendar-grid'),
+        selectedDateLabel: document.getElementById('selected-date-label'),
+        slotsContainer: document.getElementById('slots-container'),
+        alertsList: document.getElementById('alerts-list'),
+        toastContainer: document.getElementById('toast-container'),
+      };
 
       // =========================================================================
       // SONIDO SUAVE (WEB AUDIO API) Y TOAST
@@ -328,8 +451,23 @@
       }
 
       // =========================================================================
-      // LECTURA REAL DE ./horarios.json
+      // LECTURA REAL DE ./horarios.json (MULTI-DÍA Y COMPATIBLE CON 1 DÍA)
       // =========================================================================
+      function normalizeDayEntry(entry) {
+        if (!entry || typeof entry !== 'object') {
+          return { availableSlots: [], bookedSlots: [] };
+        }
+        const rawFree = Array.isArray(entry.availableSlots)
+          ? entry.availableSlots
+          : (Array.isArray(entry.slots) ? entry.slots : []);
+        const rawBooked = Array.isArray(entry.bookedSlots) ? entry.bookedSlots : [];
+
+        return {
+          availableSlots: sortSlotsChronologically([...new Set(rawFree.filter(Boolean))]),
+          bookedSlots: sortSlotsChronologically([...new Set(rawBooked.filter(Boolean))]),
+        };
+      }
+
       async function fetchSchedule(isManual = false) {
         if (isManual) {
           el.btnRefresh.disabled = true;
@@ -344,14 +482,37 @@
           const data = await response.json();
           if (!data || typeof data !== 'object') throw new Error('Formato inválido');
 
-          const rawFree = Array.isArray(data.availableSlots)
-            ? data.availableSlots
-            : (Array.isArray(data.slots) ? data.slots : []);
-          const rawBooked = Array.isArray(data.bookedSlots) ? data.bookedSlots : [];
-          const rawAlerts = Array.isArray(data.alerts) ? data.alerts : [];
+          const normalizedDays = {};
 
-          const nextFree = sortSlotsChronologically([...new Set(rawFree.filter(Boolean))]);
-          const nextBooked = sortSlotsChronologically([...new Set(rawBooked.filter(Boolean))]);
+          // 1. Formato multi-día: { days: { "YYYY-MM-DD": { availableSlots, bookedSlots } } }
+          if (data.days && typeof data.days === 'object' && !Array.isArray(data.days)) {
+            Object.keys(data.days).forEach((dateKey) => {
+              if (/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+                normalizedDays[dateKey] = normalizeDayEntry(data.days[dateKey]);
+              }
+            });
+          }
+
+          // 2. Compatibilidad hacia atrás con formato de un solo día
+          const hasLegacySlots =
+            Array.isArray(data.availableSlots) ||
+            Array.isArray(data.slots) ||
+            Array.isArray(data.bookedSlots);
+
+          if (hasLegacySlots) {
+            const legacyDateKey =
+              typeof data.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.date)
+                ? data.date
+                : getTodayKey();
+            if (!normalizedDays[legacyDateKey]) {
+              const legacyEntry = normalizeDayEntry(data);
+              if (legacyEntry.availableSlots.length > 0 || legacyEntry.bookedSlots.length > 0) {
+                normalizedDays[legacyDateKey] = legacyEntry;
+              }
+            }
+          }
+
+          const rawAlerts = Array.isArray(data.alerts) ? data.alerts : [];
 
           // Detectar alertas nuevas solo después de la primera carga exitosa
           if (state.hasLoadedOnce) {
@@ -370,12 +531,10 @@
           state.hasLoadedOnce = true;
           state.loading = false;
           state.fetchError = false;
-          state.date = typeof data.date === 'string' ? data.date : '';
           state.updatedAt = data.updatedAt || null;
           state.status = data.status || 'ok';
           state.message = typeof data.message === 'string' ? data.message.trim() : '';
-          state.availableSlots = nextFree;
-          state.bookedSlots = nextBooked;
+          state.days = normalizedDays;
           state.alerts = rawAlerts;
 
           renderAll();
@@ -389,7 +548,7 @@
           if (isManual) {
             el.btnRefresh.disabled = false;
             el.refreshIcon.classList.remove('animate-spin');
-            el.refreshLabel.textContent = 'Refrescar ahora';
+            el.refreshLabel.textContent = 'Refrescar';
           }
         }
       }
@@ -431,7 +590,7 @@
         if (state.fetchError) {
           el.messageBar.className = 'rounded-2xl px-4 py-3 flex items-start gap-2.5 text-sm border bg-rose-50/70 border-rose-200/80 text-rose-900';
           el.messageDot.className = 'w-2 h-2 rounded-full mt-1.5 shrink-0 bg-rose-500';
-          el.messageText.textContent = 'Aún no se encontró el archivo horarios.json. Verifica que el robot ya haya corrido al menos una vez.';
+          el.messageText.textContent = 'No se pudo cargar la agenda en este momento. Intenta refrescar en unos segundos.';
           return;
         }
 
@@ -458,24 +617,92 @@
         }`;
       }
 
-      function renderSlots() {
-        const readableDate = formatReadableDate(state.date);
-        if (readableDate) {
-          el.dateLabel.textContent = readableDate;
-          el.dateLabel.classList.remove('hidden');
-        } else {
-          el.dateLabel.classList.add('hidden');
+      function renderCalendar() {
+        el.calendarMonthTitle.textContent = formatMonthYear(state.viewYear, state.viewMonth);
+        el.calendarGrid.innerHTML = '';
+
+        const firstDayOfMonth = new Date(state.viewYear, state.viewMonth, 1);
+        const startWeekday = firstDayOfMonth.getDay(); // 0 = Dom
+        const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+        const todayKey = getTodayKey();
+
+        // Espacios vacíos antes del día 1
+        for (let i = 0; i < startWeekday; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'h-12 sm:h-14';
+          el.calendarGrid.appendChild(emptyCell);
         }
 
-        const freeSet = new Set(state.availableSlots);
-        const bookedSet = new Set(state.bookedSlots);
-        const combined = sortSlotsChronologically([...new Set([...state.availableSlots, ...state.bookedSlots])]);
+        // Días del mes
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateKey = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const dayData = state.days[dateKey];
+          const hasFree = Boolean(dayData && dayData.availableSlots.length > 0);
+          const hasBooked = Boolean(dayData && dayData.bookedSlots.length > 0);
+          const isToday = dateKey === todayKey;
+          const isSelected = dateKey === state.selectedDate;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', formatReadableDate(dateKey));
+
+          let classes = 'h-12 sm:h-14 rounded-xl flex flex-col items-center justify-center gap-1 transition cursor-pointer relative ';
+          if (isSelected) {
+            classes += 'bg-stone-900 text-white shadow-sm font-bold';
+          } else if (isToday) {
+            classes += 'bg-emerald-50/80 text-emerald-900 border border-emerald-300 font-bold hover:bg-emerald-100/70';
+          } else {
+            classes += 'bg-cream/60 text-stone-700 hover:bg-stone-100 font-medium border border-transparent';
+          }
+
+          btn.className = classes;
+
+          const dotsHtml = (hasFree || hasBooked)
+            ? `<div class="flex items-center justify-center gap-1">
+                ${hasFree ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-emerald-400' : 'bg-emerald-500'}"></span>` : ''}
+                ${hasBooked ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-rose-400' : 'bg-rose-400'}"></span>` : ''}
+               </div>`
+            : '<div class="h-1.5"></div>';
+
+          btn.innerHTML = `
+            <span class="text-sm leading-none">${day}</span>
+            ${dotsHtml}
+          `;
+
+          btn.addEventListener('click', () => {
+            state.selectedDate = dateKey;
+            renderCalendar();
+            renderSelectedDayDetails();
+          });
+
+          el.calendarGrid.appendChild(btn);
+        }
+      }
+
+      function renderSelectedDayDetails() {
+        const dayData = state.days[state.selectedDate] || { availableSlots: [], bookedSlots: [] };
+        const freeSlots = dayData.availableSlots;
+        const bookedSlots = dayData.bookedSlots;
+
+        // Actualizar tarjetas resumen para el día seleccionado
+        el.kpiFree.textContent = freeSlots.length;
+        el.kpiBooked.textContent = bookedSlots.length;
+        el.kpiLastCheck.textContent = formatUpdatedAt(state.updatedAt);
+
+        // Etiqueta de fecha seleccionada
+        const readable = formatReadableDate(state.selectedDate);
+        const isToday = state.selectedDate === getTodayKey();
+        el.selectedDateLabel.textContent = isToday ? `Hoy · ${readable}` : readable;
+
+        const freeSet = new Set(freeSlots);
+        const bookedSet = new Set(bookedSlots);
+        const combined = sortSlotsChronologically([...new Set([...freeSlots, ...bookedSlots])]);
 
         if (combined.length === 0) {
           el.slotsContainer.innerHTML = `
-            <div class="py-8 px-4 text-center rounded-xl bg-stone-50/80 border border-dashed border-sand">
+            <div class="py-8 px-4 text-center rounded-xl bg-cream border border-dashed border-sand">
               <p class="text-sm text-stone-500">
-                Todavía no hay horarios registrados para hoy.
+                Sin horarios registrados para este día todavía.
               </p>
             </div>
           `;
@@ -530,7 +757,7 @@
 
         state.alerts.forEach((item) => {
           const isBooked = item.type === 'booked';
-          const timeText = item.time || formatUpdatedAt(item.timestamp);
+          const dateTimeText = formatAlertDateTime(item);
           const fallbackText = isBooked
             ? `Posible cita detectada a las ${item.slot || ''}.`
             : `Se liberó el horario de las ${item.slot || ''}.`;
@@ -547,7 +774,7 @@
               <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${isBooked ? 'bg-rose-500' : 'bg-emerald-500'}"></span>
               <span class="font-medium leading-snug">${messageText}</span>
             </div>
-            <span class="text-xs font-medium text-stone-400 shrink-0 mt-0.5">${timeText}</span>
+            <span class="text-xs font-medium text-stone-400 shrink-0 mt-0.5 text-right">${dateTimeText}</span>
           `;
           el.alertsList.appendChild(row);
         });
@@ -557,12 +784,8 @@
         renderStatusBadge();
         renderMessageBar();
         renderSoundSwitch();
-
-        el.kpiFree.textContent = state.availableSlots.length;
-        el.kpiBooked.textContent = state.bookedSlots.length;
-        el.kpiLastCheck.textContent = formatUpdatedAt(state.updatedAt);
-
-        renderSlots();
+        renderCalendar();
+        renderSelectedDayDetails();
         renderAlerts();
       }
 
@@ -580,7 +803,34 @@
         if (state.soundEnabled) playGentleChime();
       });
 
-      // Inicialización: renderizar estado inicial y leer horarios reales cada 2 minutos
+      el.btnPrevMonth.addEventListener('click', () => {
+        state.viewMonth -= 1;
+        if (state.viewMonth < 0) {
+          state.viewMonth = 11;
+          state.viewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      el.btnNextMonth.addEventListener('click', () => {
+        state.viewMonth += 1;
+        if (state.viewMonth > 11) {
+          state.viewMonth = 0;
+          state.viewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      el.btnToday.addEventListener('click', () => {
+        const today = new Date();
+        state.viewYear = today.getFullYear();
+        state.viewMonth = today.getMonth();
+        state.selectedDate = toDateKey(today);
+        renderCalendar();
+        renderSelectedDayDetails();
+      });
+
+      // Inicialización y auto-refresco cada 2 minutos
       renderAll();
       fetchSchedule(false);
       setInterval(() => fetchSchedule(false), 120000);
