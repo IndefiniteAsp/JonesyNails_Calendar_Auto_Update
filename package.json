@@ -1,0 +1,11 @@
+{
+  "name": "agenda-joancy-robot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node robot.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

@@ -1,0 +1,38 @@
+name: Revisar agenda de Joancy
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar archivos
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias y navegador
+        run: |
+          npm install
+          npx playwright install chromium --with-deps
+
+      - name: Ejecutar robot
+        run: node robot.js
+
+      - name: Guardar nuevos horarios
+        run: |
+          git config user.name "Agenda Joancy Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add horarios.json
+          git diff --staged --quiet || git commit -m "Actualizar horarios de Joancy"
+          git push
