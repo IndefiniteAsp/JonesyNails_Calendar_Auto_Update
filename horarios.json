@@ -1,16 +1,16 @@
 {
   "staffer": "Joancy",
   "salon": "Believe Beauty Salon",
-  "date": "2026-12-29",
-  "updatedAt": "2026-12-30T00:53:31.123Z",
+  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T07:32:06.386Z",
   "status": "warning",
-  "message": "Se abrió el perfil a las 8:53 p. m., pero no se detectaron horas libres en pantalla.",
+  "message": "Se abrió el perfil a las 3:32 a. m., pero no se detectaron horas libres en pantalla.",
   "availableSlots": [],
   "slots": [],
   "bookedSlots": [],
   "alerts": [],
   "days": {
-    "2026-12-29": {
+    "2026-12-30": {
       "availableSlots": [],
       "slots": [],
       "bookedSlots": [],
@@ -24,10 +24,10 @@
     "daysScanned": 1,
     "totalSlotsFound": 0,
     "sampleButtons": [
-      "Log in",
       "More...",
-      "Promoted",
-      "Promoted",
+      "More...",
+      "Log in / Sign up",
+      "US",
       "Promoted",
       "Promoted",
       "Promoted",
