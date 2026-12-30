@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const PROFILE_URL =
   'https://booksy.com/en-us/432840_believe-beauty-salon_hair-salon_107079_coto-laurel/staffer/1764620';
 const DATA_FILE = path.join(__dirname, 'horarios.json');
+const SCREENSHOT_FILE = path.join(__dirname, 'captura.png');
 const TIMEZONE = 'America/Puerto_Rico';
 const MAX_DAYS_TO_SCAN = 14;
 
@@ -89,7 +90,6 @@ function loadPreviousData() {
   };
 }
 
-// Lee los botones de horas dentro del modal de reserva (evita leer el horario general del salón)
 async function extractModalTimeSlots(container) {
   const candidates = container.locator('button, [role="button"], [class*="slot"], [class*="time"]');
   const texts = await candidates.allInnerTexts().catch(() => []);
@@ -119,7 +119,6 @@ async function dismissPopups(page) {
 }
 
 async function clickServiceBookButton(page) {
-  // Si el usuario indicó un servicio específico, busca el botón Book en esa misma fila
   if (TARGET_SERVICE.trim()) {
     const row = page
       .locator(`div:has-text("${TARGET_SERVICE}"), li:has-text("${TARGET_SERVICE}")`)
@@ -137,7 +136,6 @@ async function clickServiceBookButton(page) {
     }
   }
 
-  // Si no, busca el primer botón "Book" o "Reservar" dentro de la lista de servicios
   const bookButtons = page.locator(
     'button:has-text("Book"), button:has-text("Reservar"), a:has-text("Book")'
   );
@@ -147,7 +145,6 @@ async function clickServiceBookButton(page) {
     const btn = bookButtons.nth(i);
     if (!(await btn.isVisible().catch(() => false))) continue;
     const txt = ((await btn.innerText().catch(() => '')) || '').trim();
-    // Evita botones largos como "Book with Booksy" del encabezado
     if (txt.length <= 15) {
       await btn.scrollIntoViewIfNeeded().catch(() => {});
       await btn.click();
@@ -156,6 +153,14 @@ async function clickServiceBookButton(page) {
   }
 
   return null;
+}
+
+async function takeScreenshot(page) {
+  try {
+    await page.screenshot({ path: SCREENSHOT_FILE, fullPage: true });
+  } catch (err) {
+    console.error('No se pudo guardar captura.png:', err.message);
+  }
 }
 
 async function run() {
@@ -178,6 +183,7 @@ async function run() {
 
   let globalAlerts = Array.isArray(prev.alerts) ? [...prev.alerts] : [];
   let browser;
+  let page;
 
   try {
     browser = await chromium.launch({
@@ -193,7 +199,7 @@ async function run() {
       timezoneId: TIMEZONE
     });
 
-    const page = await context.newPage();
+    page = await context.newPage();
     await page.goto(PROFILE_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(4500);
 
@@ -204,6 +210,7 @@ async function run() {
     const blocked = /verify you are human|cloudflare|captcha|access denied/i.test(initialText);
 
     if (blocked) {
+      await takeScreenshot(page);
       const updated = {
         ...prev,
         updatedAt: now.toISOString(),
@@ -215,16 +222,16 @@ async function run() {
       return;
     }
 
-    // Paso clave: abrir la reserva de un servicio para ver los horarios
     const clickedService = await clickServiceBookButton(page);
     await page.waitForTimeout(4500);
 
-    // Detectar si abrió una ventana/modal de reserva o si cargó en la misma página
+    // Captura de lo que ve el robot justo después de intentar abrir el calendario
+    await takeScreenshot(page);
+
     const dialog = page.locator('[role="dialog"], [class*="modal"], [class*="booking"]').first();
     const modalVisible = await dialog.isVisible().catch(() => false);
     const scope = modalVisible ? dialog : page;
 
-    // Buscar botones de días dentro del calendario de reserva
     const dayButtons = scope.locator(
       '[data-testid*="day"], [class*="calendar"] button, [class*="date"] button, [role="gridcell"] button, [class*="day"]'
     );
@@ -245,7 +252,6 @@ async function run() {
       if (!visible || disabled) continue;
 
       const label = ((await btn.innerText().catch(() => '')) || '').trim();
-      // Solo botones cortos que tengan un número de día (1 a 31) y NO sean horas (con ":")
       if (!label || label.length > 12 || label.includes(':')) continue;
       const dayMatch = label.match(/\b([1-9]|[12]\d|3[01])\b/);
       if (!dayMatch) continue;
@@ -273,7 +279,6 @@ async function run() {
       scannedCount++;
     }
 
-    // Si no encontró botones de días, al menos intenta leer las horas visibles ahora mismo
     if (scannedCount === 0) {
       scannedByDate[today] = await extractModalTimeSlots(scope);
     }
@@ -283,7 +288,6 @@ async function run() {
       0
     );
 
-    // Comparar cada día escaneado contra su estado anterior
     for (const [dateKey, currentSlots] of Object.entries(scannedByDate)) {
       const prevDay = daysData[dateKey] || {
         availableSlots: [],
@@ -375,6 +379,7 @@ async function run() {
       `Listo: ${Object.keys(scannedByDate).length} días revisados, ${totalSlotsFound} horarios encontrados.`
     );
   } catch (error) {
+    if (page) await takeScreenshot(page);
     const updated = {
       ...prev,
       updatedAt: now.toISOString(),
