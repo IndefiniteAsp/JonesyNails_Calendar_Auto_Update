@@ -2,7 +2,7 @@
   "staffer": "Joancy",
   "salon": "Believe Beauty Salon",
   "date": "2026-12-29",
-  "updatedAt": "2026-12-30T00:06:28.716Z",
+  "updatedAt": "2026-12-30T00:20:13.094Z",
   "status": "ok",
   "message": "",
   "availableSlots": [],
@@ -16,5 +16,28 @@
       "bookedSlots": [],
       "alerts": []
     }
+  },
+  "debug": {
+    "pageTitle": "Believe Beauty Salon - Ponce - Book Online - Prices, Reviews, Photos",
+    "currentUrl": "https://booksy.com/en-us/432840_believe-beauty-salon_hair-salon_107079_coto-laurel/staffer/1764620",
+    "clickedBook": true,
+    "buttonsFound": [
+      "Log in / Sign up",
+      "US",
+      "More...",
+      "Uñas\n5 services",
+      "Book",
+      "+ 2 more options",
+      "Book",
+      "+ 2 more options",
+      "Book",
+      "+ 2 more options",
+      "Book",
+      "+ 2 more options",
+      "Book",
+      "+ 2 more options",
+      "Show Gift Cards"
+    ],
+    "sampleText": "Skip to main content Booksy logo Log in / Sign up US Hair Barber Nails Skin care Brows and lashes Massage Makeup Wellness and spa More... Braids and locs Tattoos Medical aesthetics Hair removal Home services Piercing Pet services Dental and orthodontics Health and fitness Professional services Other"
   }
 }
