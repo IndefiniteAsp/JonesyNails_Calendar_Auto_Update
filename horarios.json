@@ -2,9 +2,9 @@
   "staffer": "Joancy",
   "salon": "Believe Beauty Salon",
   "date": "2027-01-02",
-  "updatedAt": "2027-01-02T15:14:38.670Z",
+  "updatedAt": "2027-01-02T20:12:34.033Z",
   "status": "warning",
-  "message": "Se abrió el perfil a las 11:14 a. m., pero no se detectaron horas libres en pantalla.",
+  "message": "Se abrió el perfil a las 4:12 p. m., pero no se detectaron horas libres en pantalla.",
   "availableSlots": [],
   "slots": [],
   "bookedSlots": [],
@@ -18,11 +18,27 @@
     }
   },
   "debug": {
-    "pageTitle": "403",
-    "clickedService": null,
+    "pageTitle": "Believe Beauty Salon - Ponce - Book Online - Prices, Reviews, Photos",
+    "clickedService": "Botón \"Booksy logo\" (#1)",
     "modalVisible": false,
     "daysScanned": 1,
     "totalSlotsFound": 0,
-    "sampleButtons": []
+    "sampleButtons": [
+      "Log in",
+      "More...",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted",
+      "Promoted"
+    ]
   }
 }
